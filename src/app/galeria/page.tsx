@@ -34,7 +34,7 @@ const galleryData = {
     description: 'Sistemas de videovigilancia y seguridad implementados',
     images: [
       { 
-        src: '/proyectos/cctv/ccvt_1.JPG', 
+        src: '/proyectos/cctv/ccvt_1.JPG',
         alt: 'Instalación de CCTV',
         title: 'Sistema de Videovigilancia Empresarial',
         description: 'Instalación completa de sistema CCTV con cámaras IP de alta resolución, grabación en la nube y acceso remoto 24/7.',
@@ -42,7 +42,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/cctv/ccvt_1.JPG', 
+        src: '/cctv_monitoreo.png',
         alt: 'Sistema de monitoreo',
         title: 'Centro de Monitoreo Inteligente',
         description: 'Centro de monitoreo centralizado con múltiples pantallas y capacidad para monitorear hasta 50 cámaras.',
@@ -50,7 +50,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/cctv_analitica.png', 
+        src: '/cctv_analitica.png',
         alt: 'Análisis de video',
         title: 'Sistema con Analítica Avanzada',
         description: 'Videovigilancia con IA para reconocimiento facial, conteo de personas y análisis de comportamiento.',
@@ -58,7 +58,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/ccvt.png', 
+        src: '/ccvt.png',
         alt: 'Cámaras de seguridad',
         title: 'Red de Cámaras Perimetrales',
         description: 'Cámaras perimetrales con visión nocturna, resistentes a intemperie y capacidad PTZ.',
@@ -66,7 +66,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/proyectos/cctv/ccvt_1.JPG', 
+        src: '/cctv_instalacion.png',
         alt: 'Servicio CCTV',
         title: 'Mantenimiento Preventivo y Correctivo',
         description: 'Servicio integral de mantenimiento con contrato de soporte técnico y tiempo de respuesta garantizado.',
@@ -80,7 +80,7 @@ const galleryData = {
     description: 'Infraestructura de red y comunicaciones',
     images: [
       { 
-        src: '/proyectos/estructurado_2.JPG', 
+        src: '/proyectos/estructurado_2.JPG',
         alt: 'Cableado estructurado',
         title: 'Infraestructura de Red Empresarial',
         description: 'Cableado estructurado categoría 6A con certificación, racks organizados y garantía de 25 años.',
@@ -88,7 +88,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/estructurado_3.jpg', 
+        src: '/proyectos/estructurado_3.JPG',
         alt: 'Servicio de cableado',
         title: 'Cableado en Data Center',
         description: 'Instalación de fibra óptica y cobre en data center con organización y documentación completa.',
@@ -96,7 +96,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/estructurado_4.jpg', 
+        src: '/proyectos/estructurado_4.JPG',
         alt: 'Switches de red',
         title: 'Switches Empresariales',
         description: 'Configuración de switches gestionables con VLANs, QoS y alta disponibilidad.',
@@ -104,7 +104,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/proyectos/estructurado_5.jpg', 
+        src: '/proyectos/estructurado_5.JPG',
         alt: 'Voz y datos',
         title: 'Sistema de Voz y Datos',
         description: 'Infraestructura convergente con telefonía IP y servidor de comunicaciones unificadas.',
@@ -112,7 +112,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/proyectos/estructurado_4.jpg', 
+        src: '/vozydatoswifi.png',
         alt: 'WiFi y comunicaciones',
         title: 'Red WiFi Empresarial',
         description: 'Red inalámbrica de alto rendimiento con múltiples access points y cobertura total.',
@@ -126,7 +126,7 @@ const galleryData = {
     description: 'Desarrollo de aplicaciones web, móviles y sistemas a medida',
     images: [
       { 
-        src: '/proyectos/clinicas_1.png', 
+        src: '/proyectos/clinicas_1.png',
         alt: 'Sistema Cliniks',
         title: 'Sistema de Gestión Clínica - Cliniks',
         description: 'Plataforma web completa para administración de clínicas con expedientes electrónicos, agendamiento y recetas digitales.',
@@ -134,7 +134,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/decotuhome_panel.jpeg', 
+        src: '/proyectos/decotuhome_panel.jpeg',
         alt: 'DecoraTuHome',
         title: 'Sistema POS DecoraTuHome',
         description: 'Sistema administrativo y punto de venta con catálogo de productos, reportes y panel de control.',
@@ -142,7 +142,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/clinikas_pv.png', 
+        src: '/proyectos/clinikas_pv.png',
         alt: 'Sistema POS Farmacias',
         title: 'Sistema de Punto de Venta',
         description: 'POS configurable para farmacias y retail con gestión multi-almacén y facturación electrónica.',
@@ -150,7 +150,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/clinicas_3.png', 
+        src: '/proyectos/clinicas_3.png',
         alt: 'Sistema de inventario',
         title: 'Control de Inventarios',
         description: 'Gestión de inventarios multi-almacén con reportes en tiempo real y alertas de stock.',
@@ -158,7 +158,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/proyectos/clinicas_4.png', 
+        src: '/proyectos/clinicas_4.png',
         alt: 'App de inventarios',
         title: 'App Móvil de Inventarios',
         description: 'Aplicación móvil para inventarios físicos con escaneo de códigos de barras y sincronización.',
@@ -166,7 +166,7 @@ const galleryData = {
         date: '2023'
       },
       { 
-        src: '/proyectos/clinicas_5.png', 
+        src: '/proyectos/clinicas_5.png',
         alt: 'Recursos Humanos',
         title: 'Sistema de Recursos Humanos',
         description: 'Plataforma integral con módulos de nómina, control de asistencia y portal del empleado.',
@@ -174,7 +174,7 @@ const galleryData = {
         date: '2024'
       },
       { 
-        src: '/proyectos/clinicas_6.png', 
+        src: '/proyectos/clinicas_6.png',
         alt: 'App logística',
         title: 'App E/S Mercancía QR',
         description: 'App móvil para logística con escaneo QR, validaciones en tiempo real y firmas digitales.',
@@ -231,7 +231,7 @@ function CategoryCard({ title, subtitle, icon, gradient, activeGradient, isActiv
 }
 
 export default function GaleriaPage() {
-  const [activeSection, setActiveSection] = useState<GallerySection>(null);
+  const [activeSection, setActiveSection] = useState<GallerySection>('cctv');
   const [selectedProject, setSelectedProject] = useState<ProjectImage | null>(null);
 
   useEffect(() => {
