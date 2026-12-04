@@ -17,24 +17,6 @@ interface Project {
   results?: string[];
   technicalScope?: string[];
   images: { src: string; alt: string }[];
-  visualSummary?: string[];
-}
-
-function ProjectVisual({ project, compact = false }: { project: Project; compact?: boolean }) {
-  return (
-    <div className={`relative flex aspect-video flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-slate-800 to-brand text-white ${compact ? 'p-5' : 'rounded-xl p-6 sm:p-8'}`} aria-label={`Esquema de funciones del proyecto ${project.client}`}>
-      <span aria-hidden="true" className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[9rem] font-black leading-none tracking-tighter text-white/10 sm:text-[12rem]">{project.client.split(' ').map(word => word[0]).join('')}</span>
-      <span className="relative text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">{project.category}</span>
-      <div className="relative">
-        <p className={`font-bold leading-tight ${compact ? 'text-2xl' : 'text-3xl sm:text-4xl'}`}>{project.client}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.visualSummary?.map((item) => (
-            <span key={item} className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-medium text-white">{item}</span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 const projects: Project[] = [
@@ -47,8 +29,10 @@ const projects: Project[] = [
     challenge: ['Dar a los clientes una forma directa de consultar productos y enviar pedidos'],
     solution: 'Construimos una experiencia para clientes y herramientas web para publicar el catálogo, administrar accesos y revisar los pedidos recibidos.',
     technicalScope: ['Catálogo y cuenta de cliente', 'Preparación y consulta de pedidos', 'Publicación de productos', 'Gestión de pedidos en el panel administrativo'],
-    visualSummary: ['Portal de clientes', 'Catálogo', 'Pedidos', 'Administración web'],
-    images: [],
+    images: [
+      { src: '/proyectos/decoratuhome-clientes.jpg', alt: 'DecoraTuHome: acceso al portal de clientes' },
+      { src: '/proyectos/decoratuhome-admin.jpg', alt: 'DecoraTuHome: acceso a la administración web' },
+    ],
   },
   {
     id: 'puntual',
@@ -59,8 +43,7 @@ const projects: Project[] = [
     challenge: ['Registrar y consultar la asistencia personal desde distintos dispositivos'],
     solution: 'Conectamos el registro de entradas con un historial y cortes por período para que la información pueda consultarse desde móvil o web.',
     technicalScope: ['Registro y corrección de entradas', 'Historial de asistencia', 'Períodos y cortes', 'Acceso desde Android y web'],
-    visualSummary: ['Android', 'Web', 'Entradas', 'Historial'],
-    images: [],
+    images: [{ src: '/proyectos/puntual-acceso.jpg', alt: 'Puntual: pantalla de acceso a la versión web' }],
   },
   {
     id: 'tonavia',
@@ -71,8 +54,7 @@ const projects: Project[] = [
     challenge: ['Permitir que los invitados participen en la música del evento desde su teléfono'],
     solution: 'Diseñamos el flujo de sala, acceso por QR y cola compartida para anfitrión e invitados. El proyecto se encuentra en desarrollo.',
     technicalScope: ['Sala para el anfitrión', 'Acceso de invitados por QR', 'Solicitudes de canciones', 'Cola musical compartida'],
-    visualSummary: ['Eventos', 'Código QR', 'Invitados', 'Cola musical'],
-    images: [],
+    images: [{ src: '/proyectos/tonavia-inicio.jpg', alt: 'Tonavia: inicio del panel para crear o recuperar una sala' }],
   },
   {
     id: 'distribuciones-miguel',
@@ -83,8 +65,7 @@ const projects: Project[] = [
     challenge: ['Reunir pedidos de clientes y seguimiento de entregas en una misma aplicación'],
     solution: 'Organizamos la experiencia por funciones: consulta de productos y pedidos para clientes; gestión de pedidos, zonas y rutas para el equipo administrativo.',
     technicalScope: ['Catálogo y detalle de productos', 'Creación y consulta de pedidos', 'Administración de clientes y pedidos', 'Rutas y registro de entregas'],
-    visualSummary: ['Catálogo', 'Pedidos', 'Administración', 'Entregas'],
-    images: [],
+    images: [{ src: '/proyectos/distribuciones-miguel-acceso.jpg', alt: 'Distribuciones Miguel: pantalla de acceso a la aplicación' }],
   },
   {
     id: 'kenworth',
@@ -304,9 +285,7 @@ export default function ProyectosPage() {
           {portfolio.map((project) => (
             <a key={project.id} href={`#${project.id}`} className="group overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-md focus-visible:outline-accent">
               <div className="relative aspect-video bg-slate-50">
-                {project.images.length > 0 ? (
-                  <Image src={project.images[0].src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
-                ) : <ProjectVisual project={project} compact />}
+                <Image src={project.images[0].src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
               </div>
               <div className="p-5">
                 <p className="text-sm text-gray-600">{project.client}</p>
@@ -323,9 +302,7 @@ export default function ProyectosPage() {
             <p className="text-sm font-semibold text-gray-600">{project.client} · {project.year ?? project.category}</p>
             <h2 className="mt-2 text-3xl font-bold text-brand">{project.title}</h2>
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              {project.images.length > 0 ? (
-                <ProjectImageGallery images={project.images} projectTitle={project.title} />
-              ) : <div><ProjectVisual project={project} /><p className="mt-2 text-sm text-gray-600">Esquema de funciones del proyecto.</p></div>}
+              <ProjectImageGallery images={project.images} projectTitle={project.title} />
               <div className="space-y-5 text-gray-700">
                 <section><h3 className="font-bold text-brand">La necesidad</h3><p>{`${project.challenge?.[0]}.`}</p></section>
                 <section><h3 className="font-bold text-brand">Cómo lo resolvimos</h3><p>{project.solution}</p></section>
