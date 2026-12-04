@@ -46,7 +46,11 @@ const projects: Project[] = [
     solution: 'Construimos una experiencia para clientes y herramientas web para publicar el catálogo, administrar accesos y revisar los pedidos recibidos.',
     technicalScope: ['Catálogo y cuenta de cliente', 'Preparación y consulta de pedidos', 'Publicación de productos', 'Gestión de pedidos en el panel administrativo'],
     visualSummary: ['Portal de clientes', 'Catálogo', 'Pedidos', 'Administración web'],
-    images: [],
+    images: [
+      { src: '/proyectos/decoratuhome-cliente-inicio.jpg', alt: 'DecoraTuHome: inicio del portal de clientes' },
+      { src: '/proyectos/decoratuhome-cliente-catalogo.jpg', alt: 'DecoraTuHome: catálogo de productos en el portal de clientes' },
+      { src: '/proyectos/decoratuhome-admin-resumen.jpg', alt: 'DecoraTuHome: resumen de la administración web' },
+    ],
   },
   {
     id: 'puntual',
@@ -58,7 +62,9 @@ const projects: Project[] = [
     solution: 'Conectamos el registro de entradas con un historial y cortes por período para que la información pueda consultarse desde móvil o web.',
     technicalScope: ['Registro y corrección de entradas', 'Historial de asistencia', 'Períodos y cortes', 'Acceso desde Android y web'],
     visualSummary: ['Android', 'Web', 'Entradas', 'Historial'],
-    images: [],
+    images: [
+      { src: '/proyectos/puntual-entrada.jpg', alt: 'Puntual: registro de entrada en la aplicación' },
+    ],
   },
   {
     id: 'tonavia',
