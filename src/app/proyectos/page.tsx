@@ -3,6 +3,7 @@ import { getWhatsAppLink, getEmailLink } from '@/lib/config';
 import { Footer } from '@/components/Footer';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ProjectImageGallery } from '@/components/ProjectImageGallery';
 
 interface Project {
   id: string;
@@ -254,16 +255,7 @@ export default function ProyectosPage() {
             <p className="text-sm font-semibold text-gray-600">{project.client} · {project.year}</p>
             <h2 className="mt-2 text-3xl font-bold text-brand">{project.title}</h2>
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              <div className="grid content-start grid-cols-2 gap-3">
-                {project.images.map((img, i) => (
-                  <figure key={img.src} className={i === 0 ? 'col-span-2' : ''}>
-                    <a href={img.src} aria-label={`Ampliar imagen: ${img.alt}`} className="relative block aspect-video rounded-lg bg-slate-50 focus-visible:outline-accent">
-                      <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
-                    </a>
-                    <figcaption className="mt-1 text-sm text-gray-600">{img.alt}</figcaption>
-                  </figure>
-                ))}
-              </div>
+              <ProjectImageGallery images={project.images} projectTitle={project.title} />
               <div className="space-y-5 text-gray-700">
                 <section><h3 className="font-bold text-brand">La necesidad</h3><p>{project.challenge?.[0]}.</p></section>
                 <section><h3 className="font-bold text-brand">Cómo lo resolvimos</h3><p>{project.solution}</p></section>
