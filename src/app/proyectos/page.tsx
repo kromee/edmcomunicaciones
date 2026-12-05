@@ -63,7 +63,7 @@ const projects: Project[] = [
     technicalScope: ['Registro y corrección de entradas', 'Historial de asistencia', 'Períodos y cortes', 'Acceso desde Android y web'],
     visualSummary: ['Android', 'Web', 'Entradas', 'Historial'],
     images: [
-      { src: '/proyectos/puntual-entrada.jpg', alt: 'Puntual: pantalla de registro de entrada con fecha y hora anonimizadas' },
+      { src: '/proyectos/puntual-entrada-anonimizada.jpg', alt: 'Puntual: pantalla de registro de entrada con fecha y hora anonimizadas' },
     ],
   },
   {
@@ -76,9 +76,9 @@ const projects: Project[] = [
     solution: 'Diseñamos el flujo de sala, acceso por QR y cola compartida para anfitrión e invitados. El proyecto se encuentra en desarrollo.',
     technicalScope: ['Sala para el anfitrión', 'Acceso de invitados por QR', 'Solicitudes de canciones', 'Cola musical compartida'],
     images: [
-      { src: '/proyectos/tonavia-sala-desktop.jpg', alt: 'Tonavia: sala local de demostración en escritorio' },
-      { src: '/proyectos/tonavia-invitado-mobile.jpg', alt: 'Tonavia: vista móvil del invitado en una sala de demostración' },
-      { src: '/proyectos/tonavia-cola-desktop.jpg', alt: 'Tonavia: cola musical del anfitrión, sin datos de acceso a la sala' },
+      { src: '/proyectos/tonavia-anfitrion-seguro.jpg', alt: 'Tonavia: panel del anfitrión con controles de música y cola, sin datos de acceso' },
+      { src: '/proyectos/tonavia-invitado-seguro.jpg', alt: 'Tonavia: vista móvil del invitado en una sala de demostración, sin código visible' },
+      { src: '/proyectos/tonavia-cola-segura.jpg', alt: 'Tonavia: cola musical del anfitrión, sin QR ni código de acceso' },
     ],
   },
   {
