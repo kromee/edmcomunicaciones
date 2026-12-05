@@ -21,8 +21,8 @@ export function ProjectImageGallery({ images, projectTitle }: { images: ProjectI
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setActiveIndex(null);
-      if (event.key === 'ArrowRight') setActiveIndex((index) => index === null ? null : (index + 1) % images.length);
-      if (event.key === 'ArrowLeft') setActiveIndex((index) => index === null ? null : (index - 1 + images.length) % images.length);
+      if (images.length > 1 && event.key === 'ArrowRight') setActiveIndex((index) => index === null ? null : (index + 1) % images.length);
+      if (images.length > 1 && event.key === 'ArrowLeft') setActiveIndex((index) => index === null ? null : (index - 1 + images.length) % images.length);
       if (event.key === 'Tab') {
         const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>('button');
         if (!buttons?.length) return;
@@ -78,10 +78,10 @@ export function ProjectImageGallery({ images, projectTitle }: { images: ProjectI
             <div className="relative h-[min(68vh,650px)] bg-slate-50">
               <Image src={images[activeIndex].src} alt={images[activeIndex].alt} fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-contain" priority />
             </div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <button type="button" onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)} className="rounded-lg px-3 py-2 font-semibold text-brand hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-accent">← Anterior</button>
+            <div className={`mt-4 flex items-center gap-3 ${images.length > 1 ? 'justify-between' : 'justify-center'}`}>
+              {images.length > 1 && <button type="button" onClick={() => setActiveIndex((activeIndex - 1 + images.length) % images.length)} className="rounded-lg px-3 py-2 font-semibold text-brand hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-accent">← Anterior</button>}
               <p className="text-center text-sm text-gray-700">{images[activeIndex].alt}</p>
-              <button type="button" onClick={() => setActiveIndex((activeIndex + 1) % images.length)} className="rounded-lg px-3 py-2 font-semibold text-brand hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-accent">Siguiente →</button>
+              {images.length > 1 && <button type="button" onClick={() => setActiveIndex((activeIndex + 1) % images.length)} className="rounded-lg px-3 py-2 font-semibold text-brand hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-accent">Siguiente →</button>}
             </div>
           </div>
         </div>

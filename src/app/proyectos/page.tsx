@@ -9,7 +9,7 @@ interface Project {
   id: string;
   title: string;
   client: string;
-  year: string;
+  year?: string;
   category: string;
   description: string;
   challenge?: string[];
@@ -17,9 +17,82 @@ interface Project {
   results?: string[];
   technicalScope?: string[];
   images: { src: string; alt: string }[];
+  visualSummary?: string[];
+}
+
+function ProjectVisual({ project }: { project: Project }) {
+  return (
+    <div className="relative flex aspect-video flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-slate-950 via-slate-800 to-brand p-5 text-white sm:p-7" aria-label={`Alcance del proyecto ${project.client}`}>
+      <span aria-hidden="true" className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[9rem] font-black leading-none text-white/10">{project.client.split(' ').map(word => word[0]).join('')}</span>
+      <span className="relative text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">{project.category}</span>
+      <div className="relative">
+        <p className="text-2xl font-bold sm:text-3xl">{project.client}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.visualSummary?.map((item) => <span key={item} className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs">{item}</span>)}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const projects: Project[] = [
+  {
+    id: 'decoratuhome-portal',
+    title: 'Pedidos para clientes y administración web',
+    client: 'DecoraTuHome',
+    category: 'Software a medida',
+    description: 'Desarrollamos un portal para que los clientes consulten el catálogo, preparen pedidos y revisen su historial, conectado con la administración web del negocio.',
+    challenge: ['Dar a los clientes una forma directa de consultar productos y enviar pedidos'],
+    solution: 'Construimos una experiencia para clientes y herramientas web para publicar el catálogo, administrar accesos y revisar los pedidos recibidos.',
+    technicalScope: ['Catálogo y cuenta de cliente', 'Preparación y consulta de pedidos', 'Publicación de productos', 'Gestión de pedidos en el panel administrativo'],
+    visualSummary: ['Portal de clientes', 'Catálogo', 'Pedidos', 'Administración web'],
+    images: [
+      { src: '/proyectos/decoratuhome-cliente-inicio.jpg', alt: 'DecoraTuHome: inicio del portal de clientes' },
+      { src: '/proyectos/decoratuhome-cliente-catalogo.jpg', alt: 'DecoraTuHome: catálogo de productos en el portal de clientes' },
+      { src: '/proyectos/decoratuhome-admin-resumen.jpg', alt: 'DecoraTuHome: resumen de la administración web' },
+    ],
+  },
+  {
+    id: 'puntual',
+    title: 'Registro personal de asistencia',
+    client: 'Puntual',
+    category: 'Aplicación móvil y web',
+    description: 'Creamos una aplicación Android y una versión web para registrar entradas, consultar el historial y organizar períodos de asistencia.',
+    challenge: ['Registrar y consultar la asistencia personal desde distintos dispositivos'],
+    solution: 'Conectamos el registro de entradas con un historial y cortes por período para que la información pueda consultarse desde móvil o web.',
+    technicalScope: ['Registro y corrección de entradas', 'Historial de asistencia', 'Períodos y cortes', 'Acceso desde Android y web'],
+    visualSummary: ['Android', 'Web', 'Entradas', 'Historial'],
+    images: [
+      { src: '/proyectos/puntual-entrada-anonimizada.jpg', alt: 'Puntual: pantalla de registro de entrada con fecha y hora anonimizadas' },
+    ],
+  },
+  {
+    id: 'tonavia',
+    title: 'Música colaborativa para eventos',
+    client: 'Tonavia',
+    category: 'Aplicación web',
+    description: 'Desarrollamos la versión inicial de una aplicación web donde el anfitrión abre una sala y los invitados solicitan canciones desde un código QR.',
+    challenge: ['Permitir que los invitados participen en la música del evento desde su teléfono'],
+    solution: 'Diseñamos el flujo de sala, acceso por QR y cola compartida para anfitrión e invitados. El proyecto se encuentra en desarrollo.',
+    technicalScope: ['Sala para el anfitrión', 'Acceso de invitados por QR', 'Solicitudes de canciones', 'Cola musical compartida'],
+    images: [
+      { src: '/proyectos/tonavia-anfitrion-seguro.jpg', alt: 'Tonavia: panel del anfitrión con controles de música y cola, sin datos de acceso' },
+      { src: '/proyectos/tonavia-invitado-seguro.jpg', alt: 'Tonavia: vista móvil del invitado en una sala de demostración, sin código visible' },
+      { src: '/proyectos/tonavia-cola-segura.jpg', alt: 'Tonavia: cola musical del anfitrión, sin QR ni código de acceso' },
+    ],
+  },
+  {
+    id: 'distribuciones-miguel',
+    title: 'Pedidos y distribución en una app',
+    client: 'Distribuciones Miguel',
+    category: 'Aplicación móvil',
+    description: 'Desarrollamos una aplicación móvil con catálogo y pedidos para clientes, además de herramientas de administración, rutas y entregas para la operación.',
+    challenge: ['Reunir pedidos de clientes y seguimiento de entregas en una misma aplicación'],
+    solution: 'Organizamos la experiencia por funciones: consulta de productos y pedidos para clientes; gestión de pedidos, zonas y rutas para el equipo administrativo.',
+    technicalScope: ['Catálogo y detalle de productos', 'Creación y consulta de pedidos', 'Administración de clientes y pedidos', 'Rutas y registro de entregas'],
+    visualSummary: ['Catálogo', 'Pedidos', 'Administración', 'Entregas'],
+    images: [],
+  },
   {
     id: 'kenworth',
     title: 'Red y cableado estructurado',
@@ -223,7 +296,7 @@ const projects: Project[] = [
         }
 ];
 
-const order = ['ballotini', 'kenworth', 'decotuhome', 'novaprint', 'cliniks', 'app-mercancia'];
+const order = ['decoratuhome-portal', 'puntual', 'tonavia', 'distribuciones-miguel', 'ballotini', 'kenworth', 'decotuhome', 'novaprint', 'cliniks', 'app-mercancia'];
 const portfolio = [...projects].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
 export default function ProyectosPage() {
@@ -232,13 +305,13 @@ export default function ProyectosPage() {
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-black text-brand sm:text-5xl">Proyectos de EDM Comunicaciones</h1>
-        <p className="mt-4 max-w-2xl text-lg text-gray-700">Conoce las instalaciones de videovigilancia, las redes y los sistemas que desarrollamos para nuestros clientes.</p>
+        <p className="mt-4 max-w-2xl text-lg text-gray-700">Conoce proyectos de videovigilancia, redes y aplicaciones desarrolladas para necesidades concretas.</p>
 
         <nav id="portafolio" aria-label="Elegir un proyecto" className="mt-8 grid scroll-mt-24 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {portfolio.map((project) => (
             <a key={project.id} href={`#${project.id}`} className="group overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-md focus-visible:outline-accent">
               <div className="relative aspect-video bg-slate-50">
-                <Image src={project.images[0].src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                {project.images.length > 0 ? <Image src={project.images[0].src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" /> : <ProjectVisual project={project} />}
               </div>
               <div className="p-5">
                 <p className="text-sm text-gray-600">{project.client}</p>
@@ -252,12 +325,12 @@ export default function ProyectosPage() {
 
         {portfolio.map((project) => (
           <article id={project.id} key={project.id} className="mt-14 scroll-mt-24 border-t border-gray-200 pt-8">
-            <p className="text-sm font-semibold text-gray-600">{project.client} · {project.year}</p>
+            <p className="text-sm font-semibold text-gray-600">{project.client} · {project.year ?? project.category}</p>
             <h2 className="mt-2 text-3xl font-bold text-brand">{project.title}</h2>
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              <ProjectImageGallery images={project.images} projectTitle={project.title} />
+              {project.images.length > 0 ? <ProjectImageGallery images={project.images} projectTitle={project.title} /> : <div><ProjectVisual project={project} /><p className="mt-2 text-sm text-gray-600">Vista general de las funciones incluidas en la aplicación.</p></div>}
               <div className="space-y-5 text-gray-700">
-                <section><h3 className="font-bold text-brand">La necesidad</h3><p>{project.challenge?.[0]}.</p></section>
+                <section><h3 className="font-bold text-brand">La necesidad</h3><p>{`${project.challenge?.[0]}.`}</p></section>
                 <section><h3 className="font-bold text-brand">Cómo lo resolvimos</h3><p>{project.solution}</p></section>
                 <section><h3 className="font-bold text-brand">Qué entregamos</h3><p>{project.description}</p></section>
                 <details className="border-y py-3">
