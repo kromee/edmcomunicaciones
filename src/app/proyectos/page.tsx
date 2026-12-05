@@ -63,7 +63,7 @@ const projects: Project[] = [
     technicalScope: ['Registro y corrección de entradas', 'Historial de asistencia', 'Períodos y cortes', 'Acceso desde Android y web'],
     visualSummary: ['Android', 'Web', 'Entradas', 'Historial'],
     images: [
-      { src: '/proyectos/puntual-entrada.jpg', alt: 'Puntual: registro de entrada en la aplicación' },
+      { src: '/proyectos/puntual-entrada.jpg', alt: 'Puntual: pantalla de registro de entrada con fecha y hora anonimizadas' },
     ],
   },
   {
@@ -78,6 +78,7 @@ const projects: Project[] = [
     images: [
       { src: '/proyectos/tonavia-sala-desktop.jpg', alt: 'Tonavia: sala local de demostración en escritorio' },
       { src: '/proyectos/tonavia-invitado-mobile.jpg', alt: 'Tonavia: vista móvil del invitado en una sala de demostración' },
+      { src: '/proyectos/tonavia-cola-desktop.jpg', alt: 'Tonavia: cola musical del anfitrión, sin datos de acceso a la sala' },
     ],
   },
   {
@@ -327,7 +328,7 @@ export default function ProyectosPage() {
             <p className="text-sm font-semibold text-gray-600">{project.client} · {project.year ?? project.category}</p>
             <h2 className="mt-2 text-3xl font-bold text-brand">{project.title}</h2>
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              {project.images.length > 0 ? <ProjectImageGallery images={project.images} projectTitle={project.title} /> : <div><ProjectVisual project={project} /><p className="mt-2 text-sm text-gray-600">Funciones del proyecto; imágenes de la aplicación en preparación.</p></div>}
+              {project.images.length > 0 ? <ProjectImageGallery images={project.images} projectTitle={project.title} /> : <div><ProjectVisual project={project} /><p className="mt-2 text-sm text-gray-600">Vista general de las funciones incluidas en la aplicación.</p></div>}
               <div className="space-y-5 text-gray-700">
                 <section><h3 className="font-bold text-brand">La necesidad</h3><p>{`${project.challenge?.[0]}.`}</p></section>
                 <section><h3 className="font-bold text-brand">Cómo lo resolvimos</h3><p>{project.solution}</p></section>
